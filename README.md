@@ -1,62 +1,65 @@
-# Бьюти-коворкинг
+# Beauty Coworking
 
-Веб-приложение для управления бронированиями рабочих мест в бьюти-коворкинге.
+This is a web application designed to streamline the management of workspace bookings within a beauty coworking environment. It provides a comprehensive solution for both clients and administrators, offering features such as a workspace catalog, a booking system with QR codes, and financial transaction management.
 
-## Быстрый старт
+## Features
+
+*   **Workspace Catalog:** Browse and filter available workspaces.
+*   **Booking System with QR Codes:** Efficiently manage bookings and provide QR codes for easy access.
+*   **Financial System:** Handle automatic transactions and financial reporting.
+*   **User Review Page:** Allow users to leave and view reviews for workspaces.
+*   **Admin Panel for SQL Logs:** Monitor and manage database activities.
+*   **Automatic Authentication (Mock Mode):** Simplified authentication for development and testing purposes.
+
+## Tech Stack
+
+The project leverages a modern and robust technology stack to ensure performance, scalability, and a rich user experience:
+
+*   **Frontend:** React 19, TypeScript, Tailwind CSS 4, Vite
+*   **Backend:** Express 4, tRPC 11
+*   **Database:** Drizzle ORM, MySQL/TiDB
+*   **Package Manager:** pnpm
+
+## Installation & Setup
+
+To get the Beauty Coworking application up and running on your local machine, follow these steps:
+
+1.  **Install Dependencies:**
+
+    ```bash
+    pnpm install
+    ```
+
+2.  **Database Configuration:**
+
+    Set up your database by creating a `.env` file in the project root. This file should contain your `DATABASE_URL` and any other necessary environment variables. Refer to `DEPLOYMENT_GUIDE.md` for detailed instructions.
+
+3.  **Apply Database Schema:**
+
+    ```bash
+    pnpm db:push
+    ```
+
+4.  **Populate with Test Data (Optional):**
+
+    To fill the database with sample data for development or testing, run the following scripts:
+
+    ```bash
+    node seed-db.mjs
+    node seed-user-data.mjs
+    node recreate-reviews.mjs
+    ```
+
+## Usage
+
+After completing the installation and setup, you can start the development server:
 
 ```bash
-# 1. Установить зависимости
-pnpm install
-
-# 2. Настроить базу данных (см. DEPLOYMENT_GUIDE.md)
-# Создать файл .env с DATABASE_URL и другими переменными
-
-# 3. Применить схему БД
-pnpm db:push
-
-# 4. Заполнить тестовыми данными
-node seed-db.mjs
-node seed-user-data.mjs
-node recreate-reviews.mjs
-
-# 5. Запустить dev-сервер
 pnpm dev
 ```
 
-Приложение будет доступно на http://localhost:3000
+The application will then be accessible in your web browser at `http://localhost:3000`.
 
-## Полная документация
+## License
 
-См. файл `DEPLOYMENT_GUIDE.md` для подробной инструкции по развертыванию.
-
-## Технологии
-
-- React 19 + TypeScript
-- Tailwind CSS 4
-- tRPC 11
-- Express 4
-- Drizzle ORM
-- MySQL/TiDB
-
-## Основные функции
-
-- ✅ Каталог рабочих мест с фильтрацией
-- ✅ Система бронирований с QR-кодами
-- ✅ Финансовая система с автоматическими транзакциями
-- ✅ Страница отзывов от пользователей
-- ✅ Административная панель SQL-логов
-- ✅ Автоматическая аутентификация (mock-режим)
-
-## Структура
-
-```
-├── client/          # Frontend (React + TypeScript)
-├── server/          # Backend (Express + tRPC)
-├── drizzle/         # Схема БД
-├── shared/          # Общие типы
-└── *.mjs           # Скрипты заполнения БД
-```
-
-## Лицензия
-
-MIT
+This project is licensed under the MIT License.
